@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapedidos - Tienda</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#f5f5f5; }
+header { background:white; padding:15px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1);} 
+.logo img { height:100px; }
+
+.container { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; padding:20px; }
+
+.card { background:white; border-radius:10px; padding:15px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1); cursor:pointer; }
+.card:hover { transform:scale(1.05);} 
+.card img { width:100%; height:150px; object-fit:cover; border-radius:8px; }
+.price { color:#27ae60; font-weight:bold; }
+
+/* MODAL */
+.modal {
+ display:none;
+ position:fixed;
+ top:0; left:0;
+ width:100%; height:100%;
+ background:rgba(0,0,0,0.6);
+ justify-content:center;
+ align-items:center;
+}
+
+.modal-content {
+ background:white;
+ padding:20px;
+ border-radius:10px;
+ width:300px;
+ text-align:center;
+}
+
+.modal img { width:100%; border-radius:10px; }
+
+button {
+ background:#111; color:white; border:none; padding:10px;
+ border-radius:5px; cursor:pointer; margin-top:10px;
+}
+
+button:hover { background:#333; }
+
+.close { background:red; }
+
+#mensaje {
+ display:none;
+ color:green;
+ font-weight:bold;
+ margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<img src="logo.png">
+</div>
+</header>
+
+<div class="container">
+
+<!-- COMIDA -->
+<div class="card" onclick="openModal('Donas','Q15.00','https://via.placeholder.com/300')">
+<img src="donitas.png">
+<h3>Donas</h3>
+<p class="price">Q5.00</p>
+</div>
+
+<div class="card" onclick="openModal('Pan con frijolitos','Q10.00','https://via.placeholder.com/300')">
+<img src="frijoles.png">
+<h3>Pan con frijolitos</h3>
+<p class="price">Q10.00</p>
+</div>
+
+<div class="card" onclick="openModal('Risitos','Q2.00','https://via.placeholder.com/300')">
+<img src="chucherias.png">
+<h3>Risitos</h3>
+<p class="price">Q2.00</p>
+</div>
+
+<!-- LIBRERÍA -->
+<div class="card" onclick="openModal('Paquete de lacipes','Q15.00','https://via.placeholder.com/300')">
+<img src="paquete de lapices.png">
+<h3>Paquete de lacipes </h3>
+<p class="price">Q15.00</p>
+</div>
+
+<div class="card" onclick="openModal('Cartulinas de todo tipo de colores','Q5.00','https://via.placeholder.com/300')">
+<img src="cartulinas.png">
+<h3>Cartulinas de todo tipo de colores</h3>
+<p class="price">Q5.00</p>
+</div>
+
+<div class="card" onclick="openModal('Paquete de 12 marcadores marca Tucan','Q30.00','https://via.placeholder.com/300')">
+<img src="marcadores.png">
+<h3>Paquete de 12 marcadores marca Tucan</h3>
+<p class="price">Q30.00</p>
+</div>
+
+<!-- OTROS -->
+<div class="card" onclick="openModal('dulces','Q1.00','https://via.placeholder.com/300')">
+<img src="dulces.png">
+<h3>dulces</h3>
+<p class="price">Q1.00</p>
+</div>
+
+<div class="card" onclick="openModal('Mini toallas','Q15.00','https://via.placeholder.com/300')">
+<img src="limpiar.png">
+<h3>Mini toallas</h3>
+<p class="price">Q15.00</p>
+</div>
+
+<div class="card" onclick="openModal('Mini calculadora','Q35.00','https://via.placeholder.com/300')">
+<img src="mini calcu.png">
+<h3>Mini calculadora</h3>
+<p class="price">Q35.00</p>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<img id="modal-img">
+<h2 id="modal-title"></h2>
+<p id="modal-price"></p>
+
+<p id="mensaje">🚀 Tu pedido va en camino</p>
+
+<button onclick="comprar()">Comprar</button>
+<button class="close" onclick="closeModal()">Cerrar</button>
+</div>
+</div>
+
+<script>
+function openModal(title, price, img) {
+ document.getElementById('modal').style.display = 'flex';
+ document.getElementById('modal-title').innerText = title;
+ document.getElementById('modal-price').innerText = price;
+ document.getElementById('modal-img').src = img;
+ document.getElementById('mensaje').style.display = 'none';
+}
+
+function closeModal() {
+ document.getElementById('modal').style.display = 'none';
+}
+
+function comprar() {
+ document.getElementById('mensaje').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
